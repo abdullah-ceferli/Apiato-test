@@ -11,16 +11,16 @@ final class MigrationTest extends UnitTestCase
     public function testUsersTableHasExpectedColumns(): void
     {
         $columns = [
-            'id' => 'int8',
+            'id' => 'integer',
             'name' => 'varchar',
             'email' => 'varchar',
-            'email_verified_at' => 'timestamp',
+            'email_verified_at' => 'datetime',
             'password' => 'varchar',
             'gender' => 'varchar',
             'birth' => 'date',
             'remember_token' => 'varchar',
-            'created_at' => 'timestamp',
-            'updated_at' => 'timestamp',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
         ];
 
         $this->assertDatabaseTable('users', $columns);
@@ -31,7 +31,7 @@ final class MigrationTest extends UnitTestCase
         $columns = [
             'email' => 'varchar',
             'token' => 'varchar',
-            'created_at' => 'timestamp',
+            'created_at' => 'datetime',
         ];
 
         $this->assertDatabaseTable('password_reset_tokens', $columns);
@@ -41,11 +41,11 @@ final class MigrationTest extends UnitTestCase
     {
         $columns = [
             'id' => 'varchar',
-            'user_id' => 'int8',
+            'user_id' => 'integer',
             'ip_address' => 'varchar',
             'user_agent' => 'text',
             'payload' => 'text',
-            'last_activity' => 'int4',
+            'last_activity' => 'integer',
         ];
 
         $this->assertDatabaseTable('sessions', $columns);

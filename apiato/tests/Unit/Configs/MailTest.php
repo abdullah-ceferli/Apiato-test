@@ -65,13 +65,14 @@ final class MailTest extends ShipTestCase
                 'name' => env('MAIL_FROM_NAME', 'Example'),
             ],
             'markdown' => [
-                'theme' => 'default',
+                'theme' => env('MAIL_MARKDOWN_THEME', 'default'),
                 'paths' => [
-                    base_path('/resources/views/vendor/mail'),
+                    resource_path('views/vendor/mail'),
                 ],
+                'extensions' => [],
             ],
         ];
 
-        $this->assertEqualsCanonicalizing($expected, $config);
+        $this->assertEquals($expected, $config);
     }
 }

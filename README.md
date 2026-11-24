@@ -44,7 +44,7 @@ Bu hesablar lokal demo üçündür. İlk seed-dən əvvəl `.env`-də `DEMO_ADMI
 
 Şəkillər `storage/app/public` altına yazılır. Ayrı addımlarla işə salmaq üçün `php artisan migrate`, `php artisan db:seed --class='App\Ship\Seeders\PersonalWebsiteSeeder'`, `php artisan storage:link` və Passport client qurulması lazımdır. `personal-site:setup --seed` bu addımları birləşdirir. `.env`, Passport private key, client secret və tokenlər Git-ə daxil edilməməlidir.
 
-**Versiya uyğunluğu.** Quraşdırılan Apiato `13.2.0`, `apiato/core 13.2.1` və Laravel `12.73.0`-dır. Tapşırıqda Laravel 13.x göstərilib. Rəsmi Apiato 13 core hazırda Laravel `^11.23|^12.0` tələb edir. Bu layihə rəsmi uyğun Laravel 12 versiyasında işləyir. [Apiato 13 core asılılıqları](https://github.com/apiato/core/blob/13.x/composer.json)
+**Versiyalar.** Layihə Laravel 12.x və Apiato 13.x istifadə edir. Composer lock faylında Laravel `12.73.0`, Apiato `13.2.0` və `apiato/core 13.2.1` saxlanır. [Apiato 13 core asılılıqları](https://github.com/apiato/core/blob/13.x/composer.json)
 
 ## Kodun yerləşməsi
 
@@ -103,4 +103,6 @@ php artisan passport:keys
 php vendor/bin/phpunit --filter PersonalWebsiteTest
 ~~~
 
-Passport açarları setup zamanı yaranıbsa, `passport:keys` addımını keç. Testlər yaddaşdaxili SQLite bazasında işləyir. `PersonalWebsiteTest` login yönləndirməsini, `401/403/422` cavablarını, public draft filtrini, axtarış və səhifələməni, CRUD, şəkil, kontakt, refresh və logout axınlarını əhatə edir. Apiato-nun tam upstream test dəstində PostgreSQL sütun tiplərini gözləyən migration yoxlamaları və ayrıca apidoc alətini tələb edən test də var.
+Passport açarları setup zamanı yaranıbsa, `passport:keys` addımını keç. Testlər yaddaşdaxili SQLite bazasında işləyir. `PersonalWebsiteTest` login yönləndirməsini, `401/403/422` cavablarını, public draft filtrini, axtarış və səhifələməni, CRUD, şəkil, kontakt, refresh və logout axınlarını əhatə edir.
+
+Tam test dəsti üçün Node.js lazımdır. `apiato/` qovluğunda `npm install --no-package-lock` ilə API sənədləşdirmə testinin `apidoc` asılılığını quraşdır, sonra `php vendor/bin/phpunit` əmrini işə sal.

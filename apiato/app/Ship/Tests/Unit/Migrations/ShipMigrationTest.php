@@ -13,7 +13,7 @@ final class ShipMigrationTest extends ShipTestCase
         $columns = [
             'key' => 'varchar',
             'value' => 'text',
-            'expiration' => 'int4',
+            'expiration' => 'integer',
         ];
 
         $this->assertDatabaseTable('cache', $columns);
@@ -24,7 +24,7 @@ final class ShipMigrationTest extends ShipTestCase
         $columns = [
             'key' => 'varchar',
             'owner' => 'varchar',
-            'expiration' => 'int4',
+            'expiration' => 'integer',
         ];
 
         $this->assertDatabaseTable('cache_locks', $columns);
@@ -33,13 +33,13 @@ final class ShipMigrationTest extends ShipTestCase
     public function testJobsTableHasExpectedColumns(): void
     {
         $columns = [
-            'id' => 'int8',
+            'id' => 'integer',
             'queue' => 'varchar',
             'payload' => 'text',
-            'attempts' => 'int2',
-            'reserved_at' => 'int4',
-            'available_at' => 'int4',
-            'created_at' => 'int4',
+            'attempts' => 'integer',
+            'reserved_at' => 'integer',
+            'available_at' => 'integer',
+            'created_at' => 'integer',
         ];
 
         $this->assertDatabaseTable('jobs', $columns);
@@ -50,14 +50,14 @@ final class ShipMigrationTest extends ShipTestCase
         $columns = [
             'id' => 'varchar',
             'name' => 'varchar',
-            'total_jobs' => 'int4',
-            'pending_jobs' => 'int4',
-            'failed_jobs' => 'int4',
+            'total_jobs' => 'integer',
+            'pending_jobs' => 'integer',
+            'failed_jobs' => 'integer',
             'failed_job_ids' => 'text',
             'options' => 'text',
-            'cancelled_at' => 'int4',
-            'created_at' => 'int4',
-            'finished_at' => 'int4',
+            'cancelled_at' => 'integer',
+            'created_at' => 'integer',
+            'finished_at' => 'integer',
         ];
 
         $this->assertDatabaseTable('job_batches', $columns);
@@ -66,12 +66,12 @@ final class ShipMigrationTest extends ShipTestCase
     public function testFailedJobsTableHasExpectedColumns(): void
     {
         $columns = [
-            'id' => 'int8',
+            'id' => 'integer',
             'connection' => 'text',
             'queue' => 'text',
             'payload' => 'text',
             'exception' => 'text',
-            'failed_at' => 'timestamp',
+            'failed_at' => 'datetime',
             'uuid' => 'varchar',
         ];
 
@@ -81,14 +81,14 @@ final class ShipMigrationTest extends ShipTestCase
     public function testNotificationsTableHasExpectedColumns(): void
     {
         $columns = [
-            'id' => 'uuid',
+            'id' => 'varchar',
             'type' => 'varchar',
-            'notifiable_id' => 'int8',
+            'notifiable_id' => 'integer',
             'notifiable_type' => 'varchar',
             'data' => 'text',
-            'read_at' => 'timestamp',
-            'created_at' => 'timestamp',
-            'updated_at' => 'timestamp',
+            'read_at' => 'datetime',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
         ];
 
         $this->assertDatabaseTable('notifications', $columns);

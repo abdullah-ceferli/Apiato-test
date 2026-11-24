@@ -10,6 +10,6 @@ class CreatedTodayCriteria extends ParentCriteria
 {
     public function apply($model, PrettusRepositoryInterface $repository)
     {
-        return $model->where('created_at', '>=', Date::today()->toIso8601String());
+        return $model->where('created_at', '>=', Date::today());
     }
 }

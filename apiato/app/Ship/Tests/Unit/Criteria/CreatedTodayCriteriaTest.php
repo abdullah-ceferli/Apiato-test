@@ -13,9 +13,12 @@ final class CreatedTodayCriteriaTest extends ShipTestCase
 {
     public function testCriteria(): void
     {
-        $todayModels = TestUserFactory::new()->count(5)->create(['created_at' => now()]);
-        $yesterdayModels = TestUserFactory::new()->count(2)->create(['created_at' => now()->subDay()]);
-        $tomorrowModels = TestUserFactory::new()->count(1)->create(['created_at' => now()->addDay()]);
+        $this->freezeTime();
+
+        $today = now()->startOfDay();
+        $todayModels = TestUserFactory::new()->count(5)->create(['created_at' => $today]);
+        TestUserFactory::new()->count(2)->create(['created_at' => $today->subSecond()]);
+        $tomorrow = TestUserFactory::new()->create(['created_at' => $today->addDay()]);
 
         $repository = app(TestUserRepository::class);
         $criteria = new CreatedTodayCriteria();
@@ -23,6 +26,6 @@ final class CreatedTodayCriteriaTest extends ShipTestCase
 
         $result = $repository->all();
 
-        $this->assertCount(6, $result);
+        $this->assertEqualsCanonicalizing([...$todayModels->modelKeys(), $tomorrow->getKey()], $result->modelKeys());
     }
 }
