@@ -1,6 +1,6 @@
 # Travelista — şəxsi sayt
 
-Alex Example üçün portfolio, blog və admin panel. Səhifələr Blade ilə açılır. Görünüş HTML, saf CSS və Vanilla JavaScript ilə hazırlanıb. Admin panel və public blog məlumatı Apiato API-dən `fetch()` ilə alır. Məlumatlar MySQL-də, yüklənən şəkillər public storage-də saxlanır.
+Abdullah Ceferli üçün portfolio, blog və admin panel. Səhifələr Blade ilə açılır. Görünüş HTML, saf CSS və Vanilla JavaScript ilə hazırlanıb. Admin panel və public blog məlumatı Apiato API-dən `fetch()` ilə alır. Məlumatlar MySQL-də, yüklənən şəkillər public storage-də saxlanır.
 
 [Sayt](http://127.0.0.1:8000/) · [Blog](http://127.0.0.1:8000/blog) · [Admin girişi](http://127.0.0.1:8000/admin/login)
 

@@ -15,7 +15,7 @@ final class SuperAdminSeeder_2 extends Seeder
             $action->run([
                 'email' => $email,
                 'password' => env('DEMO_ADMIN_PASSWORD', 'Admin12345!'),
-                'name' => 'Alex Example',
+                'name' => 'Abdullah Ceferli',
             ]);
         }
     }

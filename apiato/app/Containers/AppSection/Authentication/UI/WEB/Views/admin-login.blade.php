@@ -28,7 +28,7 @@
             </form>
 
         </div>
-        <small class="login-copyright">© {{ date('Y') }} Alex Example</small>
+        <small class="login-copyright">© {{ date('Y') }} Abdullah Ceferli</small>
     </main>
 </div>
 <div class="toast" id="toast" role="status" hidden></div>

@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="api-base" content="{{ url('/v1') }}">
-    <meta name="description" content="{{ $pageDescription ?? 'Alex Example — personal projects, experience and notes on backend development.' }}">
-    <title>{{ $pageTitle ?? 'Alex Example' }}</title>
+    <meta name="description" content="{{ $pageDescription ?? 'Abdullah Ceferli — personal projects, experience and notes on backend development.' }}">
+    <title>{{ $pageTitle ?? 'Abdullah Ceferli' }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('assets/images/favicon.svg') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/travelista-base.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/travelista.css') }}">

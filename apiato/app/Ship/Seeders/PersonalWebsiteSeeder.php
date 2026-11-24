@@ -27,10 +27,10 @@ final class PersonalWebsiteSeeder extends Seeder
         $data = json_decode(<<<'SEED_JSON'
 {
   "profile": {
-    "full_name": "Alex Example",
+    "full_name": "Abdullah Ceferli",
     "profession": "Junior Backend Developer",
     "short_bio": "I build practical web applications with clean code and dependable foundations.",
-    "about": "I'm Alex, a junior backend developer working with PHP and Laravel. I enjoy building applications that solve a clear problem and learning what happens underneath the framework.\n\nMy current focus is on API design, database relationships and writing code that another developer can comfortably pick up.\n\nOutside the editor, I like reading about how software is built, taking things apart and trying a slightly better approach the next time.",
+    "about": "I'm Abdullah, a junior backend developer working with PHP and Laravel. I enjoy building applications that solve a clear problem and learning what happens underneath the framework.\n\nMy current focus is on API design, database relationships and writing code that another developer can comfortably pick up.\n\nOutside the editor, I like reading about how software is built, taking things apart and trying a slightly better approach the next time.",
     "email": "hello@example.com",
     "phone": "+994 00 000 00 00",
     "location": "Baku, Azerbaijan",
@@ -334,7 +334,7 @@ final class PersonalWebsiteSeeder extends Seeder
       "name": "Jamie Carter",
       "email": "jamie@example.com",
       "subject": "A question about your Travelista project",
-      "message": "Hi Alex,\n\nI came across your Travelista project and liked the travel stories and the website design.\n\nWould you be open to sharing a little more about how you built the blog?\n\nThanks,\nJamie",
+      "message": "Hi Abdullah,\n\nI came across your Travelista project and liked the travel stories and the website design.\n\nWould you be open to sharing a little more about how you built the blog?\n\nThanks,\nJamie",
       "is_read": false,
       "created_at": "2026-11-22T10:30:00"
     },
@@ -343,7 +343,7 @@ final class PersonalWebsiteSeeder extends Seeder
       "name": "Morgan Lee",
       "email": "morgan@example.com",
       "subject": "A junior developer opportunity",
-      "message": "Hi Alex,\n\nWe are putting together a small example team for a learning project and thought your Laravel experience could be a good fit.\n\nIf that sounds interesting, it would be great to have a conversation about it.\n\nBest,\nMorgan",
+      "message": "Hi Abdullah,\n\nWe are putting together a small example team for a learning project and thought your Laravel experience could be a good fit.\n\nIf that sounds interesting, it would be great to have a conversation about it.\n\nBest,\nMorgan",
       "is_read": false,
       "created_at": "2026-11-20T14:10:00"
     },
@@ -352,7 +352,7 @@ final class PersonalWebsiteSeeder extends Seeder
       "name": "Sam Wilson",
       "email": "sam@example.com",
       "subject": "Thanks for the database article",
-      "message": "Hi Alex,\n\nYour notes about database relationships helped me understand hasMany and belongsTo a little better. Thanks for writing it up.\n\nSam",
+      "message": "Hi Abdullah,\n\nYour notes about database relationships helped me understand hasMany and belongsTo a little better. Thanks for writing it up.\n\nSam",
       "is_read": true,
       "created_at": "2026-11-18T09:00:00"
     }
