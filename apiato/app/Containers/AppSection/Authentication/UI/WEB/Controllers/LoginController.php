@@ -21,6 +21,6 @@ final class LoginController extends WebController
 
     public function showForm(): View
     {
-        return view('appSection@authentication::login');
+        return view('appSection@authentication::admin-login');
     }
 }

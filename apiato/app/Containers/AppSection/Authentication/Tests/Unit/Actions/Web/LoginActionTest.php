@@ -3,9 +3,9 @@
 namespace App\Containers\AppSection\Authentication\Tests\Unit\Actions\Web;
 
 use App\Containers\AppSection\Authentication\Actions\Web\LoginAction;
-use App\Containers\AppSection\Authentication\Data\Factories\ClientFactory;
 use App\Containers\AppSection\Authentication\Tests\UnitTestCase;
-use App\Containers\AppSection\Authentication\UI\WEB\Controllers\HomePageController;
+use App\Containers\AppSection\Authentication\Data\Factories\ClientFactory;
+use App\Containers\AppSection\Authorization\Data\Repositories\RoleRepository;
 use App\Containers\AppSection\User\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\MessageBag;
@@ -16,17 +16,19 @@ final class LoginActionTest extends UnitTestCase
 {
     public function testCanLoginWithCredentials(): void
     {
-        ClientFactory::webClient();
         $user = User::factory()->createOne([
             'email' => 'gandalf@the.grey',
             'password' => 'youShallNotPass',
         ]);
+        app(RoleRepository::class)->makeSuperAdmin($user);
+        ClientFactory::webClient();
+        request()->setLaravelSession(app('session.store'));
         $action = app(LoginAction::class);
 
         $result = $action->run('gandalf@the.grey', 'youShallNotPass', false);
 
         $this->assertAuthenticatedAs($user, 'web');
-        $this->assertTrue($result->isRedirect(route('tasks.index')));
+        $this->assertTrue($result->isRedirect(route('admin.dashboard')));
     }
 
     public function testCanReturnErrors(): void

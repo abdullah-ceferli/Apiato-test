@@ -7,15 +7,9 @@ use App\Containers\AppSection\User\Data\Collections\UserCollection;
 use App\Containers\AppSection\User\Enums\Gender;
 use App\Ship\Parents\Models\UserModel as ParentUserModel;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 final class User extends ParentUserModel
 {
-    public function tasks(): HasMany
-    {
-        return $this->hasMany(\App\Containers\AppSection\TaskManagement\Models\Task::class);
-    }
-
     protected $fillable = [
         'name',
         'email',
@@ -39,6 +33,11 @@ final class User extends ParentUserModel
     public function newCollection(array $models = []): UserCollection
     {
         return new UserCollection($models);
+    }
+
+    public function posts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Containers\AppSection\Blog\Models\Post::class, 'author_id');
     }
 
     /**

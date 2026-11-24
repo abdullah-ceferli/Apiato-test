@@ -2,24 +2,23 @@
 
 namespace App\Containers\AppSection\Authentication\Actions\Api;
 
+use App\Containers\AppSection\Authentication\Tasks\RevokePassportTokenTask;
 use App\Containers\AppSection\Authentication\Values\RefreshToken;
 use App\Containers\AppSection\User\Models\User;
-use App\Ship\Parents\Actions\Action as ParentAction;
-use Illuminate\Support\Facades\Cookie as CookieFacade;
-use Symfony\Component\HttpFoundation\Cookie;
+use App\Ship\Parents\Actions\Action;
+use Illuminate\Support\Facades\Cookie;
+use Symfony\Component\HttpFoundation\Cookie as ResponseCookie;
 
-final class RevokeTokenAction extends ParentAction
+final class RevokeTokenAction extends Action
 {
-    public function run(User|null $user): Cookie
+    public function __construct(private readonly RevokePassportTokenTask $revokeToken)
     {
-        $token = $user?->token();
-        if ($token) {
-            $token->revoke();
-            \Laravel\Passport\Passport::refreshToken()->newQuery()
-                ->where('access_token_id', $token->oauth_access_token_id)
-                ->update(['revoked' => true]);
-        }
+    }
 
-        return CookieFacade::forget(RefreshToken::cookieName());
+    public function run(?User $user): ResponseCookie
+    {
+        $this->revokeToken->run($user?->token()?->getKey());
+
+        return Cookie::forget(RefreshToken::cookieName());
     }
 }

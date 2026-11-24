@@ -15,6 +15,6 @@ final class LoginControllerTest extends UnitTestCase
 
         $view = $controller->showForm();
 
-        $this->assertSame('appSection@authentication::login', $view->name());
+        $this->assertSame('appSection@authentication::admin-login', $view->name());
     }
 }

@@ -18,7 +18,7 @@ final class ApiatoTest extends ShipTestCase
             ],
             'hash-id' => env('HASH_ID', true),
             'api' => [
-                'url' => env('API_URL', 'http://localhost'),
+                'url' => parse_url(env('API_URL', env('APP_URL', 'http://localhost')), PHP_URL_HOST),
                 'rate-limiter' => [
                     'name' => env('GLOBAL_API_RATE_LIMITER_NAME', 'api'),
                     'enabled' => env('GLOBAL_API_RATE_LIMITER_ENABLED', true),

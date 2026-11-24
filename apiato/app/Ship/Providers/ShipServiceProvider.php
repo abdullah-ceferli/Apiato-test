@@ -14,6 +14,7 @@ final class ShipServiceProvider extends ParentServiceProvider
 {
     public function boot(): void
     {
+        $this->loadViewsFrom(dirname(__DIR__) . '/Views', 'ship');
         $this->registerMacros();
         RequestException::dontTruncate();
         Date::use(CarbonImmutable::class);

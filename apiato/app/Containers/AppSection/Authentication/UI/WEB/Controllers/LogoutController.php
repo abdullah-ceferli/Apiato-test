@@ -13,6 +13,6 @@ final class LogoutController extends WebController
     {
         $action->run($request->session());
 
-        return redirect()->route('login.form');
+        return redirect()->route('login.form')->with('status', 'You have signed out.');
     }
 }

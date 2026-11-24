@@ -15,8 +15,8 @@ final class SuperAdminSeederTest extends UnitTestCase
     {
         $this->assertDatabaseCount('users', 1);
         $user = User::first();
-        $this->assertSame('admin@admin.com', $user->email);
-        $this->assertSame('Super Admin', $user->name);
-        $this->assertTrue(Hash::check('admin', $user->password));
+        $this->assertSame('admin@example.com', $user->email);
+        $this->assertSame('Alex Example', $user->name);
+        $this->assertTrue(Hash::check('Admin12345!', $user->password));
     }
 }

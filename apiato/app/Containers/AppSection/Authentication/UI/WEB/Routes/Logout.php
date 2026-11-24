@@ -3,5 +3,4 @@
 use App\Containers\AppSection\Authentication\UI\WEB\Controllers\LogoutController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('logout', LogoutController::class)
-    ->name('logout')->middleware(['auth:web']);
+Route::post('admin/logout', LogoutController::class)->middleware('auth:web')->name('logout');

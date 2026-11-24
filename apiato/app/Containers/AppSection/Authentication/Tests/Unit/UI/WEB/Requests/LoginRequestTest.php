@@ -22,9 +22,9 @@ final class LoginRequestTest extends UnitTestCase
 
         $this->assertEquals(
             [
-                'email' => ['required', 'email'],
-                'password' => 'required',
-                'remember' => 'boolean',
+                'email' => ['required', 'email', 'max:254'],
+                'password' => ['required', 'string', 'max:200'],
+                'remember' => ['sometimes', 'boolean'],
             ],
             $rules,
         );

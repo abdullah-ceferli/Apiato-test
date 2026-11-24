@@ -32,12 +32,14 @@ return Application::configure(basePath: $basePath)
             ProcessETag::class,
         ]);
         $middleware->redirectUsersTo(static function (Request $request): string {
-            return action(HomePageController::class);
+            return route('admin.dashboard');
         });
         $middleware->redirectGuestsTo(static function (Request $request): string {
             return action([LoginController::class, 'showForm']);
         });
     })
     ->withCommands($apiato->commands())
-    ->withExceptions(static function (Exceptions $exceptions) {})
+    ->withExceptions(static function (Exceptions $exceptions): void {
+        $exceptions->shouldRenderJsonWhen(static fn (Request $request): bool => $request->is('v1/*') || $request->expectsJson());
+    })
     ->create();

@@ -1,0 +1,5 @@
+@extends('ship::layouts.admin')
+@section('content')
+<div class="admin-page-heading"><div><p class="eyebrow">YOUR INBOX</p><h1>Messages</h1><p>Conversations that start on your website.</p></div><span class="inbox-count" id="inbox-count"></span></div>
+<section class="admin-panel"><div class="admin-toolbar"><div class="toolbar-tabs" id="message-tabs"><button class="active" data-filter="all">All messages</button><button data-filter="unread">Unread</button><button data-filter="read">Read</button></div><label class="search-field compact"><span class="sr-only">Search messages</span><span data-icon="search"></span><input id="message-search" type="search" placeholder="Search messages…"></label></div><div class="table-scroll"><table class="admin-table"><thead><tr><th>FROM</th><th>SUBJECT</th><th>RECEIVED</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="message-list"></tbody></table></div><div class="table-footer"><span id="message-count"></span><nav class="pagination" id="message-pagination" aria-label="Message pages"></nav></div></section>
+@endsection
