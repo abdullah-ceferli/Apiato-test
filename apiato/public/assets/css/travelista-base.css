@@ -227,14 +227,14 @@ a:hover {
     outline: none;
 }
 
-.nav-menu > .nav-identity > a {
+.nav-menu>.nav-identity>a {
     display: inline-flex;
     align-items: center;
     gap: 7px;
     text-transform: none;
 }
 
-.nav-menu > .nav-identity img {
+.nav-menu>.nav-identity img {
     width: 28px;
     height: 28px;
     border-radius: 50%;
@@ -242,7 +242,7 @@ a:hover {
     border: 2px solid rgba(255, 255, 255, 0.8);
 }
 
-.nav-menu > .nav-identity span {
+.nav-menu>.nav-identity span {
     max-width: 110px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -610,8 +610,10 @@ a:hover {
 
 #site-preloader {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     background-color: #ffffff;
     display: flex;
     justify-content: center;
@@ -621,7 +623,8 @@ a:hover {
 }
 
 .loader-content .dot {
-    width: 15px; height: 15px;
+    width: 15px;
+    height: 15px;
     margin: 0 5px;
     background-color: #ff4a52;
     border-radius: 50%;
@@ -629,11 +632,18 @@ a:hover {
     animation: bounce 0.6s infinite alternate;
 }
 
-.loader-content .dot:nth-child(2) { animation-delay: 0.2s; }
-.loader-content .dot:nth-child(3) { animation-delay: 0.4s; }
+.loader-content .dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loader-content .dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
 
 @keyframes bounce {
-    to { transform: translateY(-15px); }
+    to {
+        transform: translateY(-15px);
+    }
 }
 
 .loader-content p {
